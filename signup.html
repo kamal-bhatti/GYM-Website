@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="style.css">
+  <title>Sign Up - Royal Fitness</title>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Royal <span>Fitness</span></a>
+  </header>
+
+  <main style="min-height:75vh;display:flex;align-items:center;justify-content:center;padding:6rem 4%">
+    <div style="width:100%;max-width:520px;background:var(--snd-bg-color);padding:32px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)">
+      <h2 style="font-size:2.4rem;margin-bottom:1rem">Create an account</h2>
+      <form id="signupForm" action="#" method="POST">
+
+        <label style="display:block;margin:0.6rem 0 0.4rem;font-size:1.4rem">Full name</label>
+        <input id="signupName" type="text" name="name" required style="width:100%;padding:0.9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:var(--text-color)">
+
+        <label style="display:block;margin:0.8rem 0 0.4rem;font-size:1.4rem">Email</label>
+        <input id="signupEmail" type="email" name="email" required style="width:100%;padding:0.9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:var(--text-color)">
+
+        <label style="display:block;margin:0.8rem 0 0.4rem;font-size:1.4rem">Password</label>
+        <input id="signupPassword" type="password" name="password" required style="width:100%;padding:0.9rem;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:var(--text-color)">
+
+        <button type="submit" class="btn" style="margin-top:1.2rem;width:100%;background:var(--main-color);color:#000">Sign Up</button>
+      </form>
+
+      <script>
+        (function(){
+          const form = document.getElementById('signupForm');
+          form.addEventListener('submit', function(e){
+            e.preventDefault();
+            const name = (document.getElementById('signupName').value || '').trim();
+            const email = (document.getElementById('signupEmail').value || '').trim();
+            if (!name || !email) return alert('Please enter name and email');
+            // For demo: use name (slugged) as userId, fallback to email local part
+            const slug = name.replace(/\s+/g, '_').toLowerCase();
+            const userId = slug || email.split('@')[0];
+            // store both an id and the display name so avatar can show the user's initial
+            localStorage.setItem('userId', userId);
+            localStorage.setItem('userName', name);
+            window.location.href = 'index.html';
+          });
+        })();
+      </script>
+
+      <p style="margin-top:1rem;color:rgba(255,255,255,0.75)">Already have an account? <a href="login.html" style="color:var(--main-color)">Log in</a></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="copyright">&copy; Kamal 2025 - All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

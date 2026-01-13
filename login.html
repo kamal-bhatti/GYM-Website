@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Paste your Google OAuth 2.0 Client ID here for Google Sign-In to work -->
+    <meta name="google-client-id" content="859079556420-csqfaprd48mgdbpfq47m48r8t090n2kk.apps.googleusercontent.com">
+    <title>Login - GYM Website</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Royal<span>Fitness</span></a>
+        <div id="menu-icon" class="bx bx-menu"></div>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="index.html#services">Services</a>
+            <a href="index.html#about">About</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+        <a id="top-link" class="nav-btn top-btn" href="join.html">Join Now <i class="bx bx-chevron-right" style="margin-left:0.6rem"></i></a>
+    </header>
+
+    <section class="auth-page">
+        <div class="auth-card">
+            <h2>Welcome back</h2>
+            <p class="muted">Login to continue to your account</p>
+
+            <form id="loginForm" action="#">
+                <label for="loginEmail">Email</label>
+                <input id="loginEmail" type="email" name="email" required />
+
+                <label for="loginPassword">Password</label>
+                <input id="loginPassword" type="password" name="password" required />
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            <a href="signup.html" class="link" style="display:block;margin-top:1.1rem">Create an account</a>
+
+            <a href="#" class="google-btn">
+                <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" />
+                Sign in with Google
+            </a>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            const form = document.getElementById('loginForm');
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const email = (document.getElementById('loginEmail').value || '').trim();
+                if (!email) return alert('Please enter your email');
+                // Demo behavior: use email local-part as userId and derive a display name
+                const local = email.split('@')[0] || 'user';
+                const userId = local;
+                const displayName = local.charAt(0).toUpperCase() + local.slice(1);
+                localStorage.setItem('userId', userId);
+                localStorage.setItem('userName', displayName);
+                window.location.href = 'index.html';
+            });
+        })();
+    </script>
+</body>
+</html>
